@@ -1,193 +1,27 @@
-import { Link } from "react-router-dom";
-
-import MathLanguageBrand from "../components/mathLanguage/MathLanguageBrand";
-import MathLanguageFooter from "../components/mathLanguage/MathLanguageFooter";
-import SiteHeader from "../components/layout/SiteHeader";
-import ScrollToTopButton from "../components/mathLanguage/ScrollToTopButton";
-
-const levels = [
-  {
-    id: "level-1",
-    level: "Level 1",
-    title: "Foundation Mathematics Language",
-    audience: "SEA / Primary",
-    description:
-      "Build the core mathematics vocabulary needed to understand Primary and SEA questions.",
-    details:
-      "Practise essential words, meanings, instructions and common mathematical language.",
-    path: "/math-language/level-1",
-    accent:
-      "border-yellow-300 bg-yellow-50 hover:border-yellow-400",
-    badge:
-      "border-yellow-300 bg-yellow-100 text-yellow-800",
-    action: "Open Level 1",
-  },
-  {
-    id: "level-2",
-    level: "Level 2",
-    title: "Secondary Mathematics Language",
-    audience: "Forms 1–3",
-    description:
-      "Strengthen the mathematical language students meet as they move into secondary school.",
-    details:
-      "Practise terminology, examples, distinctions and connections across four Level 2 modes.",
-    path: "/math-language/level-2",
-    accent:
-      "border-blue-300 bg-blue-50 hover:border-blue-400",
-    badge:
-      "border-blue-300 bg-blue-100 text-blue-800",
-    action: "Open Level 2",
-  },
-  {
-    id: "level-3",
-    level: "Level 3",
-    title: "CSEC Mathematics Language",
-    audience: "CSEC Mathematics",
-    description:
-      "Develop the vocabulary and conceptual discrimination needed for CSEC Mathematics.",
-    details:
-      "Practise CSEC-level mathematical language through the full Level 3 challenge architecture.",
-    path: "/math-language/level-3",
-    accent:
-      "border-purple-300 bg-purple-50 hover:border-purple-400",
-    badge:
-      "border-purple-300 bg-purple-100 text-purple-800",
-    action: "Open Level 3",
-  },
+import { useState, useRef } from 'react';
+import SiteHeader from '../components/layout/SiteHeader';
+import MathLanguageFooter from '../components/mathLanguage/MathLanguageFooter';
+import ScrollToTopButton from '../components/mathLanguage/ScrollToTopButton';
+import { MATH_LANGUAGE_LEVELS, MathLanguageImage, MathLanguageSectionHeading, MathLanguageLevelCard, MathLanguageLevelSelector, MathLanguagePathway } from '../components/mathLanguage/MathLanguageUI';
+import '../components/mathLanguage/MathLanguage.css';
+const questions = [
+ {type:'perimeter',question:'What does the highlighted boundary represent?',options:['Area','Perimeter','Volume'],answer:1,explanation:'Perimeter is the total distance around a closed plane shape.'},
+ {type:'fraction',question:'What fraction of the shape is shaded?',options:['One third','One quarter','Three quarters'],answer:2,explanation:'Three of the four equal parts are shaded. This represents three quarters.'},
+ {type:'angle',question:'What type of angle is shown?',options:['Acute','Obtuse','Right'],answer:0,explanation:'An acute angle measures more than 0° but less than 90°.'},
+ {type:'equation',question:'What does this mathematical statement represent?',options:['Expression','Equation','Inequality'],answer:1,explanation:'An equation states that two mathematical expressions are equal.'}
 ];
-
-export default function MathLanguageHome() {
-  return (
-    <div className="min-h-screen bg-white text-gray-950">
-      <SiteHeader />
-
-      <main className="min-h-screen bg-white px-4 py-8">
-        <section className="mx-auto max-w-6xl">
-          <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-            <MathLanguageBrand />
-
-            <div className="mt-8 max-w-4xl">
-              <p className="text-sm font-black uppercase tracking-wider text-blue-700">
-                CountMeInTT Mathematics Language
-              </p>
-
-              <h1 className="mt-3 text-4xl font-black leading-tight text-gray-950 sm:text-5xl">
-                Math is a language.
-              </h1>
-
-              <p className="mt-4 text-2xl font-bold leading-snug text-gray-900">
-                Learn the words. Decode the questions. Break the math barrier.
-              </p>
-
-              <p className="mt-5 max-w-3xl text-lg leading-8 text-gray-700">
-                Mathematics becomes easier to understand when students can read,
-                recognise and use its language. Choose the level that best
-                matches your current stage of mathematics.
-              </p>
-            </div>
-          </div>
-
-          <section className="mt-8">
-            <div className="mb-5">
-              <p className="text-sm font-black uppercase tracking-wide text-gray-500">
-                Choose Your Level
-              </p>
-
-              <h2 className="mt-1 text-3xl font-black text-gray-950">
-                Mathematics Language Levels
-              </h2>
-
-              <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-                The levels are organised by mathematical stage, but they are not
-                locked prerequisites. Students can return to earlier vocabulary
-                whenever they need stronger foundations.
-              </p>
-            </div>
-
-            <div className="grid gap-5 lg:grid-cols-3">
-              {levels.map((level) => (
-                <article
-                  key={level.id}
-                  className={`flex h-full flex-col rounded-3xl border-2 p-6 shadow-sm transition ${level.accent}`}
-                >
-                  <div>
-                    <span
-                      className={`inline-flex rounded-full border px-3 py-1 text-xs font-black uppercase tracking-wide ${level.badge}`}
-                    >
-                      {level.level}
-                    </span>
-
-                    <p className="mt-4 text-sm font-black uppercase tracking-wide text-gray-500">
-                      {level.audience}
-                    </p>
-
-                    <h3 className="mt-2 text-2xl font-black leading-tight text-gray-950">
-                      {level.title}
-                    </h3>
-
-                    <p className="mt-4 leading-7 text-gray-700">
-                      {level.description}
-                    </p>
-
-                    <p className="mt-3 text-sm leading-6 text-gray-600">
-                      {level.details}
-                    </p>
-                  </div>
-
-                  <div className="mt-auto pt-6">
-                    <Link
-                      to={level.path}
-                      className="inline-flex w-full justify-center rounded-2xl bg-slate-950 px-5 py-3 font-black text-white transition hover:bg-yellow-400 hover:text-slate-950"
-                    >
-                      {level.action}
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-8 grid gap-5 lg:grid-cols-2">
-            <article className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-black uppercase tracking-wide text-blue-700">
-                One Mathematics Language System
-              </p>
-
-              <h2 className="mt-2 text-2xl font-black text-gray-950">
-                Different levels. One learning journey.
-              </h2>
-
-              <p className="mt-4 leading-7 text-gray-700">
-                Each level keeps its own question and game architecture. Level 1
-                focuses on foundational Primary and SEA vocabulary, Level 2
-                develops secondary mathematics language, and Level 3 strengthens
-                CSEC-level conceptual language.
-              </p>
-            </article>
-
-            <article className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-black uppercase tracking-wide text-purple-700">
-                Build Up or Revisit
-              </p>
-
-              <h2 className="mt-2 text-2xl font-black text-gray-950">
-                Move forward without losing the foundations.
-              </h2>
-
-              <p className="mt-4 leading-7 text-gray-700">
-                Moving to a higher level does not replace earlier vocabulary.
-                Students can revisit any available level when they need to
-                strengthen a word, meaning or mathematical idea.
-              </p>
-            </article>
-          </section>
-        </section>
-      </main>
-
-      <ScrollToTopButton />
-      <MathLanguageFooter />
-    </div>
-  );
+function DiscoveryVisual({type}) {
+ const labels={perimeter:'A rectangle with its outer boundary highlighted.',fraction:'Four equal rectangular parts, three shaded yellow.',angle:'Two rays meeting at a vertex, one horizontal and one rising diagonally to the right.',equation:'Three x equals twelve.'};
+ return <div className="ml-discovery-visual"><svg viewBox="0 0 320 180" role="img" aria-label={labels[type]}>
+ {type==='perimeter'&&<rect x="65" y="40" width="190" height="100" fill="#334155" stroke="#FFD000" strokeWidth="5" strokeDasharray="10 5"/>}
+ {type==='fraction'&&[0,1,2,3].map(i=><rect key={i} x={40+i*60} y="48" width="60" height="84" fill={i<3?'#FFD000':'white'} stroke="#101828" strokeWidth="3"/>)}
+ {type==='angle'&&<g fill="none" strokeLinecap="round"><path d="M65 140 H265 M65 140 L185 40" stroke="white" strokeWidth="4"/><path d="M115 140 A50 50 0 0 0 103.41 107.99" stroke="#FFD000" strokeWidth="4"/><circle cx="65" cy="140" r="4" fill="#FFD000"/><text x="130" y="113" fill="#FFD000" fontSize="22">?</text></g>}
+ {type==='equation'&&<text x="160" y="105" textAnchor="middle" fill="#FFD000" fontSize="44" fontWeight="800">3x = 12</text>}
+ </svg></div>;
 }
-
-
+function MathematicalDiscovery(){
+ const [index,setIndex]=useState(0); const [selected,setSelected]=useState(null); const prompt=useRef(null); const item=questions[index]; const answered=selected!==null; const correct=selected===item.answer;
+ function next(){setIndex(i=>(i+1)%questions.length);setSelected(null);requestAnimationFrame(()=>prompt.current?.focus());}
+ return <section className="ml-discovery" aria-labelledby="ml-discovery-heading"><header className="ml-discovery-header"><div><p className="ml-eyebrow">Think mathematically</p><h2 id="ml-discovery-heading">Mathematical Discovery</h2></div><span className="ml-discovery-counter">{index+1} / {questions.length}</span></header><div className="ml-discovery-progress" role="progressbar" aria-label="Questions completed" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={index+Number(answered)}>{questions.map((_,i)=><span key={i} className={i<index||(i===index&&answered)?'is-complete':i===index?'is-current':''}/>)}</div><div className="ml-discovery-body"><h3 ref={prompt} tabIndex={-1} className="ml-discovery-prompt">{item.question}</h3><DiscoveryVisual type={item.type}/><div className="ml-discovery-question"><div className="ml-answer-options">{item.options.map((option,i)=><button key={option} type="button" aria-disabled={answered} className={`ml-answer ${answered&&i===item.answer?'is-correct':answered&&i===selected?'is-incorrect':''}`} onClick={()=>{if(!answered)setSelected(i);}}>{option}{answered&&i===item.answer&&<span aria-label="Correct answer">✓</span>}{answered&&i===selected&&!correct&&<span aria-label="Incorrect answer">✕</span>}</button>)}</div><div aria-live="polite" aria-atomic="true">{answered&&<div className={`ml-feedback ${correct?'is-correct':'is-incorrect'}`}><strong>{correct?'Well done!':'Discover the difference'}</strong><p>{item.explanation}</p></div>}</div>{answered&&<button type="button" className="ml-button ml-button-yellow" onClick={next}>{index===questions.length-1?'Explore again':'Next discovery'} <span aria-hidden="true">→</span></button>}</div></div><p className="ml-discovery-note">No timer. No score. Just discovery.</p></section>;
+}
+export default function MathLanguageHome(){const [selectedLevel,setSelectedLevel]=useState(1);const level=MATH_LANGUAGE_LEVELS.find(x=>x.id===selectedLevel);const path=`/math-language/level-${selectedLevel}`;return <div className="min-h-screen bg-white text-slate-950"><SiteHeader/><main className="ml-page"><div className="ml-container"><section className="ml-hero"><div className="ml-hero-content"><p className="ml-eyebrow">CountMeInTT Mathematics Language</p><h1>Math is a language.</h1><p className="ml-hero-tagline">Learn the words. Decode the questions. Break the math barrier.</p><p className="ml-hero-description">Explore mathematical words, meanings and concepts from Primary and SEA to CSEC.</p><a href="#ml-learning-levels" className="ml-button ml-button-dark">Start exploring <span aria-hidden="true">↓</span></a></div><MathLanguageImage file="math-language-hero.webp" className="ml-hero-image" priority/></section><section id="ml-learning-levels" className="ml-section" aria-labelledby="ml-levels-heading"><MathLanguageSectionHeading eyebrow="Your learning journey" title="Choose your learning level" description="Start where you feel comfortable. Revisit earlier concepts whenever you need to." id="ml-levels-heading"/><div className="ml-level-grid">{MATH_LANGUAGE_LEVELS.map(item=><MathLanguageLevelCard key={item.id} level={item}/>)}</div></section><section className="ml-section" aria-labelledby="ml-pathways-heading"><MathLanguageSectionHeading title="Learn & Practise" description="Choose your level and how you want to learn." id="ml-pathways-heading"/><MathLanguageLevelSelector value={selectedLevel} onChange={setSelectedLevel}/><div className="ml-pathway-grid"><MathLanguagePathway title="Mathematics Dictionary" description={`Explore definitions, examples and mathematical meanings for ${level.title} learners.`} image="dictionary.webp" to={`${path}/dictionary`} action={`Browse ${level.title} Dictionary`}/><MathLanguagePathway title="Language Challenge" description={`Test your ${level.title} mathematical understanding through interactive questions.`} image="challenge.webp" to={`${path}/play`} action={`Play ${level.title} Challenge`} dark/></div></section><MathematicalDiscovery/></div></main><ScrollToTopButton/><MathLanguageFooter/></div>;}
