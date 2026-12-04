@@ -11,3 +11,7 @@
 .mld-block.mld-example{--mld-accent:#059669;--mld-tint:#ecfdf5;--mld-label:#065f46}
 .mld-block.mld-tip{--mld-accent:#ca8a04;--mld-tint:#fff5c2;--mld-label:#854d0e}
 .mld-block.mld-mistake{--mld-accent:#e11d48;--mld-tint:#fff1f2;--mld-label:#9f1239}
+
+/* Phase 3C.2/3: discovery controls */
+.mld-sidebar button{display:flex;align-items:center;justify-content:space-between;gap:8px}.mld-sidebar button>span:first-child{min-width:0}.mld-count{flex-shrink:0;font-size:12px;color:#475467;font-variant-numeric:tabular-nums}.mld-alphabet{background:white;border:1px solid #e4e7ec;border-radius:12px;padding:8px;margin-bottom:8px}.mld-alphabet-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;text-align:left;font-weight:700;padding:4px 8px}.mld-alphabet-heading{display:none;font-size:13px;font-weight:700;margin:4px 4px 8px}.mld-letters{display:none;flex-wrap:wrap;gap:4px}.mld-letters-open{display:flex}.mld-letters button{min-width:44px;min-height:44px;padding:4px 8px;border:1px solid #d0d5dd;border-radius:8px;font-size:13px;font-weight:700}.mld-letters button[aria-pressed=true]{background:#FFD000;border-color:#FFD000}.mld-letters button:disabled{color:#98a2b3;background:#f5f6f8;cursor:default}.mld-filter-summary{font-size:13px;color:#475467;overflow-wrap:anywhere;margin:0 0 12px}.mld-card summary:focus-visible{border-radius:4px}
+@media(min-width:1024px){.mld-alphabet-toggle{display:none}.mld-alphabet-heading{display:block}.mld-letters{display:flex}.mld-letters button{min-width:36px;min-height:36px}}
