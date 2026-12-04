@@ -4,6 +4,7 @@ import {
   useState,
 } from "react";
 
+import MathLanguageDictionaryWorkspace, { DictionaryHeader } from "../components/mathLanguage/MathLanguageDictionaryWorkspace";
 import { Link } from "react-router-dom";
 
 import { mathLanguageTerms } from "../data/mathLanguageTerms";
@@ -22,11 +23,10 @@ import {
 } from "../lib/membershipAccess";
 
 
-export default function MathLanguageDictionary() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [openTermId, setOpenTermId] = useState(null);
 
+
+
+export default function MathLanguageDictionary() {
   const [membershipState, setMembershipState] =
   useState({
     loading: true,
@@ -94,6 +94,9 @@ useEffect(() => {
 }
 
 
+
+
+
   }
 
   loadMembershipAccess();
@@ -123,38 +126,6 @@ const availableTerms = useMemo(() => {
     a.term.localeCompare(b.term),
   );
 }, [hasFullDictionaryAccess]);
-
-  const categories = useMemo(() => {
-    const uniqueCategories = Array.from(
-      new Set(availableTerms.map((term) => term.category).filter(Boolean))
-    );
-
-    return ["All", ...uniqueCategories];
-  }, [availableTerms]);
-
-  const filteredTerms = useMemo(() => {
-    const query = searchQuery.toLowerCase().trim();
-
-    return availableTerms.filter((term) => {
-      const matchesCategory =
-        selectedCategory === "All" || term.category === selectedCategory;
-
-      const searchableText = [
-        term.term,
-        term.category,
-        term.simpleMeaning,
-        term.whatItTellsYouToDo,
-        term.seaExample,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-
-      const matchesSearch = searchableText.includes(query);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [availableTerms, searchQuery, selectedCategory]);
 
 if (membershipState.loading) {
   return (
@@ -259,7 +230,7 @@ if (membershipState.guest) {
                 to="/login"
                 state={{
                   from: {
-                    pathname: "/math-language/dictionary",
+                    pathname: "/math-language/level-1/dictionary",
                   },
                 }}
                 className="rounded-xl border-2 border-blue-600 bg-white px-6 py-3 text-center font-black text-blue-600 transition hover:bg-blue-50"
@@ -293,224 +264,9 @@ if (membershipState.guest) {
 
 
 
-  return (
-  <div className="min-h-screen bg-white text-gray-950">
-    <GameHeader />
-
-    <main className="min-h-screen bg-white px-4 py-8">
-      <section className="mx-auto max-w-6xl">
-        <div className="mb-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-           <MathLanguageBrand />
-
-          <h1 className="mb-3 text-3xl font-black text-gray-900">
-            {hasFullDictionaryAccess
-              ? "Full 200-Word SEA Math Dictionary"
-              : "Top 50 SEA Math Words"}
-          </h1>
-
-          <p className="max-w-2xl text-gray-700">
-            Learn the words that help you understand SEA math questions. Each
-            word explains what the question may be asking you to do.
-          </p>
-
-          <p className="mt-3 text-sm font-bold text-blue-700">
-            {membershipState.loading
-              ? "Checking access..."
-              : membershipState.guest
-              ? "Guest access"
-              : getMembershipPlanName(
-                  membership,
-                )}
-         </p>
-
-          <div className="mt-6 grid gap-3 md:grid-cols-[1fr_auto]">
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search words..."
-              className="w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100"
-            />
-
-            <Link
-  to="/math-language/play"
-  className="rounded-xl bg-yellow-400 px-5 py-3 text-center font-bold text-gray-950 hover:bg-yellow-300"
->
-  Start Challenge
-</Link>
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {categories.map((category) => {
-              const isActive = selectedCategory === category;
-
-              return (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={
-                    isActive
-                      ? "rounded-full bg-yellow-400 px-4 py-2 text-sm font-bold text-gray-950"
-                      : "rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:border-yellow-400 hover:bg-yellow-50"
-                  }
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {filteredTerms.length === 0 ? (
-  <div className="rounded-2xl border border-gray-200 p-6 text-center">
-    <h2 className="mb-2 text-xl font-bold text-gray-900">
-      No words found.
-    </h2>
-    <p className="text-gray-700">
-      Try a different search or choose another category.
-    </p>
-  </div>
-) : (
-  <div className="space-y-3">
-    {filteredTerms.map((term) => {
-      const isOpen = openTermId === term.id;
-
-      return (
-        <article
-  key={term.id}
-  className="overflow-hidden rounded-2xl border border-gray-200 bg-white text-gray-900 shadow-sm"
->
-
-          <button
-  type="button"
-  onClick={() => setOpenTermId(isOpen ? null : term.id)}
-  className="flex w-full items-center justify-between gap-4 bg-white p-5 text-left text-gray-900 transition hover:bg-yellow-50 focus:bg-white focus:outline-none active:bg-yellow-50"
-  style={{
-    WebkitTapHighlightColor: "transparent",
-  }}
->
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl font-black text-gray-900">
-                  {term.term}
-                </h2>
-
-                {term.category && (
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-bold text-gray-600">
-                    {term.category}
-                  </span>
-                )}
-              </div>
-
-              {term.whatItTellsYouToDo && (
-                <p className="mt-2 text-sm text-gray-700">
-                  <span className="font-bold">What it tells you to do:</span>{" "}
-                  <span className="rounded-full bg-yellow-100 px-2 py-1 font-bold text-gray-950">
-                    {term.whatItTellsYouToDo}
-                  </span>
-                </p>
-              )}
-            </div>
-
-            <span className="shrink-0 rounded-full border border-gray-200 px-3 py-1 text-sm font-bold text-gray-700">
-              {isOpen ? "Close" : "Open"}
-            </span>
-          </button>
-
-          {isOpen && (
-            <div className="border-t border-yellow-200 bg-yellow-50/60 p-5">
-              <div className="rounded-2xl border border-yellow-100 bg-white p-5">
-              {term.simpleMeaning && (
-                <div className="mb-4">
-                  <p className="mb-1 text-sm font-bold text-gray-500">
-                    Simple Meaning
-                  </p>
-                  <p className="text-gray-800">{term.simpleMeaning}</p>
-                </div>
-              )}
-
-              {term.studentFriendlyExplanation && (
-                <div className="mb-4">
-                  <p className="mb-1 text-sm font-bold text-gray-500">
-                    Student-Friendly Explanation
-                  </p>
-                  <p className="text-gray-800">
-                    {term.studentFriendlyExplanation}
-                  </p>
-                </div>
-              )}
-
-              {term.seaExample && (
-                <div className="mb-4">
-                  <p className="mb-1 text-sm font-bold text-gray-500">
-                    SEA Example
-                  </p>
-                  <p className="text-gray-800">{term.seaExample}</p>
-                </div>
-              )}
-
-              {term.seaTip && (
-                <div className="mb-4 rounded-xl bg-yellow-50 p-4">
-                  <p className="mb-1 text-sm font-bold text-gray-600">
-                    SEA Tip
-                  </p>
-                  <p className="text-gray-800">{term.seaTip}</p>
-                </div>
-              )}
-
-              {term.commonMistake && (
-                <div className="mb-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
-                  <p className="mb-1 text-sm font-bold text-gray-500">
-                    Common Mistake
-                  </p>
-                  <p className="text-gray-800">{term.commonMistake}</p>
-                </div>
-              )}
-
-             <Link
-               to="/math-language/play"
-               className="inline-flex rounded-xl border border-yellow-300 px-4 py-3 font-bold text-gray-900 hover:bg-yellow-50"
-              >
-                Practise This Word
-            </Link>
-            </div>
-           </div>
-          )}
-        </article>
-      );
-    })}
-  </div>
-)}
-
-       {!hasFullDictionaryAccess && (
-         <div className="mt-8 rounded-2xl border border-yellow-200 bg-yellow-50 p-6">
-          <h2 className="mb-2 text-2xl font-black text-gray-900">
-            Unlock the Full 200-Word SEA Math Language Game
-          </h2>
-
-          <p className="mb-4 max-w-2xl text-gray-700">
-            The free version gives you the Top 50 must-know words. The full
-            version will unlock trap word challenges, SEA question decoder
-            practice, category mastery, and boss levels.
-          </p>
-
-         <Link
-  to="/membership"
-  className="inline-flex rounded-xl bg-yellow-400 px-5 py-3 font-bold text-gray-950 hover:bg-yellow-300"
->
-  View Membership Options
-</Link>
-
-</div>
-)}
 
 
-      </section>
-    </main>
 
-    <ScrollToTopButton />
-    <MathLanguageFooter />
-    </div>
-  );
+
+  return <div className="mld-page"><GameHeader/><main className="mld-main"><DictionaryHeader level={1} access={`${getMembershipPlanName(membership)} · ${availableTerms.length} words available`}/><MathLanguageDictionaryWorkspace items={availableTerms} getId={term=>term.id} getSearchText={term=>[term.term,term.category,term.simpleMeaning,term.whatItTellsYouToDo,term.seaExample].filter(Boolean).join(' ')} renderCard={term=><article className="mld-card"><p className="mld-kicker">{term.category}</p><h2>{term.term}</h2><p className="mld-meaning">{term.simpleMeaning}</p><details><summary>Learn more</summary><div className="mld-detail">{[['What it tells you to do',term.whatItTellsYouToDo],['Student-friendly explanation',term.studentFriendlyExplanation],['SEA example',term.seaExample],['SEA tip',term.seaTip],['Common mistake',term.commonMistake]].filter(([,value])=>value).map(([label,value])=><section key={label} className={`mld-block ${({'What it tells you to do':'mld-action-detail','Student-friendly explanation':'mld-explanation','SEA example':'mld-example','SEA tip':'mld-tip','Common mistake':'mld-mistake'}[label] || '')}`}><h3>{label}</h3><p>{value}</p></section>)}</div></details></article>} playPath="/math-language/level-1/play"/>{!hasFullDictionaryAccess&&<section className="mld-upgrade"><h2>Unlock the full 200-word dictionary</h2><p>Explore all 200 words and unlock 40-word challenge rounds with full membership.</p><Link to="/membership">View Membership Options</Link></section>}</main><ScrollToTopButton/><MathLanguageFooter/></div>;
 }
-

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import SiteHeader from "../components/layout/SiteHeader";
 import MathLanguageBrand from "../components/mathLanguage/MathLanguageBrand";
 import MathLanguageFooter from "../components/mathLanguage/MathLanguageFooter";
-import MathLanguageLevelNav from "../components/mathLanguage/MathLanguageLevelNav";
+import { DictionaryHeader } from "../components/mathLanguage/MathLanguageDictionaryWorkspace";
 import HigherLevelDictionaryBrowser from "../components/mathLanguage/HigherLevelDictionaryBrowser";
 import ScrollToTopButton from "../components/mathLanguage/ScrollToTopButton";
 
@@ -73,46 +73,11 @@ export default function MathLanguageLevel3Dictionary() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-950">
+    <div className="mld-page">
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-        <MathLanguageLevelNav currentLevel="level-3" />
-
-        <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-9">
-          <MathLanguageBrand />
-
-          <p className="mt-6 text-sm font-black uppercase tracking-wider text-purple-700">
-            Level 3 · Learn
-          </p>
-
-          <h1 className="mt-2 text-4xl font-black sm:text-5xl">
-            CSEC Mathematics Dictionary
-          </h1>
-
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-gray-700">
-            Study the 95 frozen Level 3 mathematics concepts. Start
-            with the meaning, then open a term to see its mathematical
-            example, distinction and any deeper canonical clue,
-            mistake or completion material available for that concept.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              to="/math-language/level-3"
-              className="min-h-11 rounded-xl border border-gray-300 bg-white px-4 py-2 font-black text-gray-700 transition hover:border-purple-400 hover:text-purple-700"
-            >
-              ← Level 3 Home
-            </Link>
-
-            <Link
-              to="/math-language/level-3/play"
-              className="min-h-11 rounded-xl bg-yellow-400 px-4 py-2 font-black text-gray-950 transition hover:bg-yellow-300"
-            >
-              Practise Level 3 →
-            </Link>
-          </div>
-        </section>
+      <main className="mld-main">
+        <DictionaryHeader level={3} />
 
         {(status === "checking" || status === "loading") && (
           <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-sm">
@@ -228,5 +193,3 @@ export default function MathLanguageLevel3Dictionary() {
     </div>
   );
 }
-
-

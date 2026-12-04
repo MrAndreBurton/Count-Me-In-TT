@@ -1,0 +1,34 @@
+/* Phase 3B: scoped learning-level homepages. */
+.mlh-container{max-width:1200px;margin:auto;min-width:0}
+.ml-level-home{background:#f5f6f8;color:#101828;padding:16px 12px 76px;line-height:1.55}
+.ml-level-home *{box-sizing:border-box;min-width:0}
+.ml-level-home h1,.ml-level-home h2,.ml-level-home h3{font-weight:900;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.ml-level-home h1{font-size:clamp(1.8rem,4vw,3.5rem);letter-spacing:-.04em}
+.ml-level-home h2{font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:14px}
+.ml-level-home h3{font-size:1.1rem}
+.ml-level-home p{margin:8px 0 0;overflow-wrap:anywhere}
+.ml-level-home .mlh-kicker{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.mlh-hero{display:grid;background:#ffd000;border-radius:20px;overflow:hidden;align-items:center}
+.mlh-hero-copy{padding:24px 20px 8px}
+.mlh-hero img{display:block;width:100%;height:180px;object-fit:contain;object-position:center}
+.mlh-section{margin-top:28px}
+.mlh-pathways,.mlh-skills{display:grid;gap:12px}
+.mlh-pathway{display:flex;flex-direction:column;gap:16px;background:#fff5c2;border-radius:18px;padding:16px;border:1px solid #e2e8f0}
+.mlh-dark{background:#101828;color:white;border-color:#101828}
+.mlh-summary{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;flex:1}
+.mlh-summary img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.mlh-summary p,.mlh-skills p{font-size:.9rem}
+.mlh-button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:12px;background:#101828;color:white;font-weight:800;text-align:center;text-decoration:none}
+.mlh-yellow{background:#ffd000;color:#101828}
+.mlh-pathway>.mlh-button{margin-top:auto}
+.mlh-skills article{display:flex;align-items:flex-start;gap:12px;padding:16px;background:white;border:1px solid #e2e8f0;border-radius:14px}
+.mlh-skills article>span{display:grid;place-items:center;flex:0 0 48px;min-height:48px;background:#fff5c2;border-radius:10px;font-weight:900;font-size:1rem}
+.mlh-skills p,.mlh-access p{color:#475569}
+.mlh-access{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px}
+.mlh-access .mlh-button{margin-top:16px;width:fit-content}
+.mlh-access .mlh-error{color:#991b1b}
+.mlh-back{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:800;color:#101828}
+.ml-level-home :is(a,button):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+@media(min-width:640px){.ml-level-home{padding:24px 24px 76px}.mlh-hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.mlh-hero-copy{padding:32px}.mlh-hero img{height:260px}.mlh-pathways,.mlh-skills{grid-template-columns:repeat(2,minmax(0,1fr))}.mlh-summary{grid-template-columns:100px minmax(0,1fr)}}
+@media(min-width:1024px){.ml-level-home{padding:32px 32px 76px}.mlh-hero img{height:300px}.mlh-hero-copy{padding:40px}.mlh-pathway{padding:22px}.mlh-summary{grid-template-columns:128px minmax(0,1fr)}.mlh-skills{grid-template-columns:repeat(4,minmax(0,1fr))}.mlh-section{margin-top:36px}}
+@media(hover:hover){.mlh-button:hover{filter:brightness(1.12)}.mlh-back:hover{text-decoration:underline}}

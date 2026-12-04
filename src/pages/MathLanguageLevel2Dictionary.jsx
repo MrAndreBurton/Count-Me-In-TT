@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import SiteHeader from "../components/layout/SiteHeader";
 import MathLanguageBrand from "../components/mathLanguage/MathLanguageBrand";
 import MathLanguageFooter from "../components/mathLanguage/MathLanguageFooter";
-import MathLanguageLevelNav from "../components/mathLanguage/MathLanguageLevelNav";
+import { DictionaryHeader } from "../components/mathLanguage/MathLanguageDictionaryWorkspace";
 import HigherLevelDictionaryBrowser from "../components/mathLanguage/HigherLevelDictionaryBrowser";
 import ScrollToTopButton from "../components/mathLanguage/ScrollToTopButton";
 
@@ -73,46 +73,11 @@ export default function MathLanguageLevel2Dictionary() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-950">
+    <div className="mld-page">
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-        <MathLanguageLevelNav currentLevel="level-2" />
-
-        <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-          <MathLanguageBrand />
-
-          <p className="mt-6 text-sm font-black uppercase tracking-wider text-blue-700">
-            Level 2 · Learn
-          </p>
-
-          <h1 className="mt-2 text-4xl font-black sm:text-5xl">
-            Secondary Mathematics Dictionary
-          </h1>
-
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-gray-700">
-            Learn the language behind the mathematics. Browse all 199
-            Level 2 terms, study a meaning and example, then explore
-            deeper connections and distinctions where the canonical
-            bank provides them.
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              to="/math-language/level-2"
-              className="rounded-xl border border-gray-300 bg-white px-4 py-2 font-black text-gray-700 hover:border-blue-400 hover:text-blue-700"
-            >
-              ← Level 2 Home
-            </Link>
-
-            <Link
-              to="/math-language/level-2/play"
-              className="rounded-xl bg-yellow-400 px-4 py-2 font-black text-gray-950 hover:bg-yellow-300"
-            >
-              Practise Level 2
-            </Link>
-          </div>
-        </section>
+      <main className="mld-main">
+        <DictionaryHeader level={2} />
 
         {(status === "checking" || status === "loading") && (
           <section className="mt-6 rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-sm">
@@ -228,5 +193,3 @@ export default function MathLanguageLevel2Dictionary() {
     </div>
   );
 }
-
-
