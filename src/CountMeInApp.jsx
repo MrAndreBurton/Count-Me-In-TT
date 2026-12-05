@@ -65,6 +65,7 @@ import ResultTest from "./pages/ResultTest";
 
 import AdminRoute from "./components/admin/AdminRoute";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import ReportsPage from "./pages/admin/ReportsPage";
 import WorkspaceSelector from "./pages/WorkspaceSelector";
 import OrganisationWorkspace from "./pages/OrganisationWorkspace";
 import OrganisationCredentialRoute from "./components/organisation/OrganisationCredentialRoute";
@@ -226,6 +227,11 @@ export default function CountMeInApp() {
               <AdminDashboard />
             </AdminRoute>
           }
+        />
+
+        <Route
+          path="/admin/reports"
+          element={<AdminRoute><ReportsPage /></AdminRoute>}
         />
 
         <Route
