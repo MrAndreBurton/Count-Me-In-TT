@@ -1,0 +1,18 @@
+.cm-math-notation {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  vertical-align: middle;
+  color: inherit;
+  font-size: inherit;
+  padding-block: 0.15em;
+}
+.cm-math-notation--display {
+  display: block;
+  width: 100%;
+  padding-block: 0.35em;
+}
+.cm-math-notation .katex-display { margin: 0; }
+.cm-math-notation .katex-display > .katex { text-align: start; }
+.cm-math-notation--fallback { white-space: normal; overflow-wrap: anywhere; }
